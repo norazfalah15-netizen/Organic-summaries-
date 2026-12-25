@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biomath Final</title>
+<meta name="claude:search" content="Study notes for a Biomathematics final, sections 5.1 to 5.3 of Applied Calculus: left and right sums, sigma notation, the definite integral, signed area and areas of basic shapes. Explained in Gulf Arabic with the course terms kept in English, with diagrams, tables, a worked example and a summary. A calm single-column lecture summary page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* layout: one narrow column of cards, one calm ink-blue accent, formulas in their own LTR boxes */
+:root{--bg:#f3f5f7;--card:#ffffff;--ink:#1c2733;--soft:#5d6b7a;--line:#dfe5eb;--acc:#2a6f97;--tint:#e6f0f6;--neg:#b5651d;--negt:#f8ecdf;--body:"IBM Plex Sans Arabic",system-ui,sans-serif;--disp:"Fraunces",Georgia,serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12181e;--card:#1a222b;--ink:#e6ecf2;--soft:#9aa8b6;--line:#2c3743;--acc:#7fbfe3;--tint:#1f3140;--neg:#e0a468;--negt:#3a2c1e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12181e;--card:#1a222b;--ink:#e6ecf2;--soft:#9aa8b6;--line:#2c3743;--acc:#7fbfe3;--tint:#1f3140;--neg:#e0a468;--negt:#3a2c1e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.85}
+main{max-width:680px;margin:0 auto;padding:22px 16px 60px;display:flex;flex-direction:column;gap:16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 20px}
+h1,h2,h3{font-family:var(--disp);direction:ltr;text-align:left;margin:0;text-wrap:balance}
+h2{font-size:1.22rem;display:flex;gap:10px;align-items:baseline}
+h2 b{color:var(--acc);font-variant-numeric:tabular-nums}
+h3{font-size:.98rem;color:var(--acc);margin-top:18px}
+p{margin:10px 0 0;text-wrap:pretty}
+ul{list-style:none;margin:8px 0 0;padding:0}
+li{position:relative;padding-inline-start:18px;margin-top:6px;text-wrap:pretty}
+li::before{content:"–";position:absolute;inset-inline-start:0;color:var(--acc)}
+mark{background:var(--tint);color:inherit;padding:1px 5px;border-radius:5px}
+.f{direction:ltr;text-align:center;background:var(--tint);border-radius:10px;padding:10px 8px;margin-top:10px;overflow-x:auto}
+.tw{overflow-x:auto;margin-top:10px}
+table{direction:ltr;border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--tint);font-weight:600}
+svg{display:block;width:100%;height:auto;margin-top:12px;direction:ltr}
+svg text{font-family:var(--body);font-size:13px;fill:var(--soft)}
+.ax{stroke:var(--soft);stroke-width:1.2;fill:none}.cv{stroke:var(--ink);stroke-width:2.2;fill:none}
+.r{fill:var(--tint);stroke:var(--acc);stroke-width:1}.ng{fill:var(--negt);stroke:var(--neg);stroke-width:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+header{padding:6px 2px 0}
+header h1{font-size:1.7rem}
+header div{direction:ltr;text-align:left;color:var(--soft);font-size:.95rem;margin-top:2px}
+</style>
+<header>
+  <h1>Biomath Final</h1>
+  <div>5.1 · 5.2 · 5.3</div>
+</header>
+
+<section>
+  <h2>The whole topic in one picture</h2>
+  <svg viewBox="0 0 330 200" role="img" aria-label="Rectangles under an increasing curve">
+    <rect class="r" x="40" y="110" width="52" height="60"/>
+    <rect class="r" x="92" y="77.6" width="52" height="92.4"/>
+    <rect class="r" x="144" y="52.4" width="52" height="117.6"/>
+    <rect class="r" x="196" y="34.4" width="52" height="135.6"/>
+    <rect class="r" x="248" y="23.6" width="52" height="146.4"/>
+    <path class="cv" d="M40 110 Q170 20 300 20"/>
+    <path class="ax" d="M40 10 V170 H315"/>
+    <text x="40" y="188" text-anchor="middle">a</text>
+    <text x="300" y="188" text-anchor="middle">b</text>
+    <text x="66" y="188" text-anchor="middle">Δt</text>
+    <text x="306" y="38">f(t)</text>
+  </svg>
+  <p>الثلاث دروس كلهم نفس الفكرة: نبي <mark>المساحة تحت المنحنى</mark>.</p>
+  <ul>
+    <li>ما نقدر نحسبها مباشرة، فنقسمها مستطيلات ونجمعهم.</li>
+    <li>5.1 يسمي المساحة تحت ال velocity بـ distance.</li>
+    <li>5.2 يعطي نفس الجمع اسم: definite integral.</li>
+    <li>5.3 يضيف شي واحد: المساحة تحت ال x-axis تنحسب بالسالب.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><b>1</b>Left sum and Right sum</h2>
+  <p>كل مستطيل مساحته = الارتفاع × العرض. العرض دايم Δt، والفرق بس من وين ناخذ الارتفاع.</p>
+  <h3>The two sums</h3>
+  <div class="f">\[\text{Left sum}=\sum v(\text{left end})\cdot\Delta t\]</div>
+  <div class="f">\[\text{Right sum}=\sum v(\text{right end})\cdot\Delta t\]</div>
+  <ul>
+    <li>Left sum: ناخذ القيمة اللي ببداية كل interval، يعني نترك آخر قيمة بالجدول.</li>
+    <li>Right sum: ناخذ القيمة اللي بنهاية كل interval، يعني نترك أول قيمة بالجدول.</li>
+  </ul>
+  <svg viewBox="0 0 330 200" role="img" aria-label="Left sum rectangles stay under an increasing curve">
+    <rect class="r" x="40" y="110" width="52" height="60"/><rect class="r" x="92" y="77.6" width="52" height="92.4"/><rect class="r" x="144" y="52.4" width="52" height="117.6"/><rect class="r" x="196" y="34.4" width="52" height="135.6"/><rect class="r" x="248" y="23.6" width="52" height="146.4"/>
+    <path class="cv" d="M40 110 Q170 20 300 20"/><path class="ax" d="M40 10 V170 H315"/>
+    <text x="170" y="190" text-anchor="middle">Left sum</text>
+  </svg>
+  <svg viewBox="0 0 330 200" role="img" aria-label="Right sum rectangles go above an increasing curve">
+    <rect class="r" x="40" y="77.6" width="52" height="92.4"/><rect class="r" x="92" y="52.4" width="52" height="117.6"/><rect class="r" x="144" y="34.4" width="52" height="135.6"/><rect class="r" x="196" y="23.6" width="52" height="146.4"/><rect class="r" x="248" y="20" width="52" height="150"/>
+    <path class="cv" d="M40 110 Q170 20 300 20"/><path class="ax" d="M40 10 V170 H315"/>
+    <text x="170" y="190" text-anchor="middle">Right sum</text>
+  </svg>
+  <p>بالرسم ال function تزيد: مستطيلات ال Left sum تحت المنحنى، ومستطيلات ال Right sum طالعة فوقه.</p>
+  <h3>Underestimate or overestimate</h3>
+  <div class="tw"><table>
+    <tr><th>Function</th><th>Left sum</th><th>Right sum</th></tr>
+    <tr><td>Increasing</td><td>underestimate</td><td>overestimate</td></tr>
+    <tr><td>Decreasing</td><td>overestimate</td><td>underestimate</td></tr>
+  </table></div>
+  <ul>
+    <li>إذا السؤال طلب lower estimate و upper estimate: الأصغر هو ال lower والأكبر هو ال upper.</li>
+    <li>إذا طلب underestimate بس: شوفي ال function تزيد ولا تنقص واختاري من الجدول.</li>
+  </ul>
+  <h3>Best estimate</h3>
+  <div class="f">\[\text{Distance}\approx\frac{\text{Left sum}+\text{Right sum}}{2}\]</div>
+</section>
+
+<section>
+  <h2><b>2</b>n and Δt · Sigma notation</h2>
+  <h3>Number of intervals</h3>
+  <div class="f">\[n=\frac{b-a}{\Delta t}\]</div>
+  <ul>
+    <li>n = عدد المستطيلات.</li>
+    <li>Δt = عرض كل مستطيل.</li>
+    <li>كل ما صغر Δt زاد عدد المستطيلات وصار ال estimate أدق.</li>
+  </ul>
+  <h3>The same sums written with sigma</h3>
+  <div class="f">\[\sum_{i=1}^{n}f(t_i)\,\Delta t=f(t_1)\Delta t+f(t_2)\Delta t+\cdots+f(t_n)\Delta t\]</div>
+  <p>هذا ال Right-hand sum: يبدأ من ثاني نقطة وينتهي بآخر نقطة.</p>
+  <div class="f">\[\sum_{i=0}^{n-1}f(t_i)\,\Delta t=f(t_0)\Delta t+f(t_1)\Delta t+\cdots+f(t_{n-1})\Delta t\]</div>
+  <p>هذا ال Left-hand sum: يبدأ من أول نقطة ويوقف قبل آخر نقطة.</p>
+  <h3>When the question gives a formula, not a table</h3>
+  <ul>
+    <li>طلعي n من القانون.</li>
+    <li>اكتبي قيم t: تبدين من a وتزيدين Δt كل مرة لين توصلين b.</li>
+    <li>عوضي كل t بال formula وسوي جدول.</li>
+    <li>بعدها نفس شغل ال Left sum وال Right sum.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><b>3</b>The Definite Integral</h2>
+  <p>لما عدد المستطيلات يصير لا نهائي، ال Left sum وال Right sum يوصلون لنفس الرقم. هالرقم اسمه definite integral.</p>
+  <div class="f">\[\int_a^b f(t)\,dt=\lim_{n\to\infty}(\text{Left sum})=\lim_{n\to\infty}(\text{Right sum})\]</div>
+  <h3>Names</h3>
+  <ul>
+    <li>Riemann sum: أي واحد من الجمعين.</li>
+    <li>integrand: ال function اللي داخل ال integral، يعني f.</li>
+    <li>limits of integration: الرقمين a و b.</li>
+  </ul>
+  <h3>How to estimate it</h3>
+  <div class="f">\[\int_a^b f(t)\,dt\approx\frac{\text{Left sum}+\text{Right sum}}{2}\]</div>
+  <h3>What it means</h3>
+  <ul>
+    <li>إذا f(t) هي rate of change لكمية، فال integral = ال total change لهالكمية من t = a إلى t = b.</li>
+    <li>مثال: rate بوحدة deaths/day، وال integral على الأيام يعطي عدد ال deaths.</li>
+  </ul>
+  <h3>From a graph</h3>
+  <ul>
+    <li>بال sums: اقري قيمة f عند طرف كل subinterval من الرسم، والعرض من هالقانون:</li>
+  </ul>
+  <div class="f">\[\Delta x=\frac{b-a}{n}\]</div>
+  <ul>
+    <li>بال counting blocks: عدي المربعات اللي تحت المنحنى، والمربع الناقص قدريه نص أو ربع.</li>
+  </ul>
+  <div class="f">\[\int_a^b f(x)\,dx\approx(\text{number of blocks})\times(\text{area of one block})\]</div>
+  <ul>
+    <li>area of one block = عرض المربع × ارتفاعه بأرقام المحاور، مو 1 دايم.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><b>4</b>Signed area</h2>
+  <p>ال definite integral مو المساحة نفسها، هو ال <mark>signed area</mark>: فوق ال x-axis موجب وتحته سالب.</p>
+  <svg viewBox="0 0 320 170" role="img" aria-label="Area A1 above the x-axis and area A2 below it">
+    <path class="r" d="M30 90 C70 5 130 5 170 90 Z"/>
+    <path class="ng" d="M170 90 C200 150 240 150 270 90 Z"/>
+    <path class="cv" d="M30 90 C70 5 130 5 170 90 C200 150 240 150 270 90"/>
+    <path class="ax" d="M30 12 V160 M30 90 H305"/>
+    <text x="100" y="62" text-anchor="middle">A1</text>
+    <text x="220" y="118" text-anchor="middle">A2</text>
+    <text x="300" y="84">x</text>
+  </svg>
+  <h3>The integral</h3>
+  <div class="f">\[\int_a^b f(x)\,dx=A_1-A_2\]</div>
+  <ul>
+    <li>A1 = المساحات اللي فوق ال x-axis.</li>
+    <li>A2 = المساحات اللي تحت ال x-axis.</li>
+  </ul>
+  <h3>The total area</h3>
+  <div class="f">\[\text{Total area}=A_1+A_2\]</div>
+  <ul>
+    <li>دايم موجبة.</li>
+    <li>انتبهي للسؤال: يبي ال integral ولا ال total area؟ الجواب يختلف.</li>
+  </ul>
+  <h3>The sign, without numbers</h3>
+  <div class="tw"><table>
+    <tr><th>Which area is larger</th><th>Integral</th></tr>
+    <tr><td>Above the x-axis</td><td>positive</td></tr>
+    <tr><td>Below the x-axis</td><td>negative</td></tr>
+    <tr><td>About equal</td><td>approximately zero</td></tr>
+  </table></div>
+  <ul>
+    <li>طالعي بس الجزء اللي بين ال limits، وخلي باقي الرسم.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><b>5</b>Areas of basic shapes</h2>
+  <p>إذا الرسم خطوط مستقيمة أو semicircle، ما نحتاج تقدير. نحسب المساحة بالضبط من قوانين الأشكال.</p>
+  <h3>Area formulas</h3>
+  <div class="tw"><table>
+    <tr><th>Shape</th><th>Area</th></tr>
+    <tr><td>Rectangle</td><td>\(A=\text{base}\times\text{height}\)</td></tr>
+    <tr><td>Triangle</td><td>\(A=\dfrac{1}{2}bh\)</td></tr>
+    <tr><td>Trapezoid</td><td>\(A=\dfrac{1}{2}(b_1+b_2)h\)</td></tr>
+    <tr><td>Semicircle</td><td>\(A=\dfrac{1}{2}\pi r^2\)</td></tr>
+  </table></div>
+  <h3>Splitting</h3>
+  <div class="f">\[\int_a^c f(x)\,dx=\int_a^b f(x)\,dx+\int_b^c f(x)\,dx\]</div>
+  <h3>Steps</h3>
+  <ul>
+    <li>قسمي الرسم بين ال limits إلى أشكال تعرفينها.</li>
+    <li>احسبي مساحة كل شكل.</li>
+    <li>حطي موجب للي فوق ال x-axis وسالب للي تحته.</li>
+    <li>اجمعيهم.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Worked example</h2>
+  <p>نبي نقدر ال integral من t = 0 إلى t = 6 من هالجدول:</p>
+  <div class="tw"><table>
+    <tr><th>t</th><td>0</td><td>2</td><td>4</td><td>6</td></tr>
+    <tr><th>f(t)</th><td>3</td><td>5</td><td>8</td><td>12</td></tr>
+  </table></div>
+  <ul>
+    <li>Δt = 2، لأن t تزيد 2 كل مرة.</li>
+    <li>Left sum: نترك آخر قيمة.</li>
+  </ul>
+  <div class="f">\[(3+5+8)\times 2=32\]</div>
+  <ul>
+    <li>Right sum: نترك أول قيمة.</li>
+  </ul>
+  <div class="f">\[(5+8+12)\times 2=50\]</div>
+  <ul>
+    <li>ال function تزيد، فال 32 underestimate وال 50 overestimate.</li>
+    <li>Best estimate:</li>
+  </ul>
+  <div class="f">\[\frac{32+50}{2}=41\]</div>
+</section>
+
+<section>
+  <h2>Which method for which question</h2>
+  <div class="tw"><table>
+    <tr><th>The question gives</th><th>Use</th><th>Booklet</th></tr>
+    <tr><td>Constant velocities</td><td>Velocity × Time for each part, then add</td><td>5.1 Ex 1</td></tr>
+    <tr><td>A table of values</td><td>Left sum and Right sum, then their average</td><td>5.1 Ex 2<br>5.2 Ex 1, Ex 2</td></tr>
+    <tr><td>A formula and Δt</td><td>Make the table yourself, then the sums</td><td>5.1 Ex 3, Ex 5</td></tr>
+    <tr><td>A graph with a grid</td><td>Sums from the graph, or counting blocks</td><td>5.1 Ex 4<br>5.2 Ex 3</td></tr>
+    <tr><td>Areas written on the graph</td><td>A1 − A2, or A1 + A2 for total area</td><td>5.3 Ex 1, Ex 2</td></tr>
+    <tr><td>A graph with no values</td><td>Compare the area above with the area below</td><td>5.3 Ex 3, Ex 4</td></tr>
+    <tr><td>Line segments and a semicircle</td><td>Shape formulas with signs</td><td>5.3 Ex 5</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>Summary</h2>
+  <ul>
+    <li>Left sum ياخذ بداية كل interval، و Right sum ياخذ نهايته.</li>
+    <li>Increasing: ال Left sum هو ال underestimate. Decreasing: العكس.</li>
+    <li>Best estimate = متوسط الجمعين.</li>
+    <li>n = (b − a) مقسومة على Δt.</li>
+    <li>definite integral = ال total change إذا ال function هي rate of change.</li>
+    <li>definite integral = A1 − A2، و total area = A1 + A2.</li>
+    <li>الخطوط المستقيمة وال semicircle نحسبهم بقوانين الأشكال مع الإشارة.</li>
+  </ul>
+</section>
+
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+if (window.renderMathInElement) renderMathInElement(document.body, {delimiters: [{left: "\\[", right: "\\]", display: true}, {left: "\\(", right: "\\)", display: false}], throwOnError: false});
+</script>
+</body>
+</html>
